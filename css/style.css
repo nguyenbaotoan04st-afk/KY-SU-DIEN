@@ -1,0 +1,254 @@
+/* =============================================================================
+   CUSTOM STYLES FOR ELECTRICAL LEARNING PLATFORM - HIGH LEGIBILITY VERSION
+   Tối ưu hóa độ rõ nét, tương phản cao, cỡ chữ lớn dễ đọc cho sinh viên & kỹ sư
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap');
+
+:root {
+    --primary-glow: rgba(59, 130, 246, 0.5);
+    --danger-glow: rgba(239, 68, 68, 0.6);
+    --success-glow: rgba(16, 185, 129, 0.6);
+    --warning-glow: rgba(245, 158, 11, 0.6);
+    --base-font-size: 17px;
+}
+
+html {
+    font-size: var(--base-font-size);
+}
+
+/* Các cấp độ chỉnh cỡ chữ */
+html.font-size-normal {
+    --base-font-size: 17px;
+}
+
+html.font-size-large {
+    --base-font-size: 19px;
+}
+
+html.font-size-xlarge {
+    --base-font-size: 21px;
+}
+
+body {
+    font-family: 'Plus Jakarta Sans', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+    line-height: 1.65;
+    letter-spacing: -0.01em;
+}
+
+code, pre, .font-mono {
+    font-family: 'JetBrains Mono', Consolas, 'Courier New', monospace;
+}
+
+/* Đảm bảo độ tương phản cao trong chế độ Sáng (Light mode) */
+body:not(.dark) {
+    color: #0f172a !important; /* Slate 900 siêu rõ nét */
+}
+
+body:not(.dark) p, 
+body:not(.dark) li, 
+body:not(.dark) td {
+    color: #1e293b; /* Slate 800 - Đậm, sắc sảo, không bị mờ xám */
+}
+
+body:not(.dark) .text-slate-400,
+body:not(.dark) .text-slate-500,
+body:not(.dark) .text-slate-600 {
+    color: #334155 !important; /* Đẩy màu xám nhạt thành Slate 700 đậm đà dễ đọc */
+}
+
+/* Đảm bảo độ tương phản cao trong chế độ Tối (Dark mode) */
+.dark body {
+    color: #f8fafc !important; /* Slate 50 */
+}
+
+.dark p, 
+.dark li, 
+.dark td {
+    color: #e2e8f0 !important; /* Slate 200 - Trắng ngà dễ chịu, tương phản tốt */
+}
+
+.dark .text-slate-400,
+.dark .text-slate-500 {
+    color: #cbd5e1 !important; /* Slate 300 sáng rõ */
+}
+
+/* Tăng độ đậm và nét cho các văn bản lý thuyết và giải thích */
+.theory-content p,
+.theory-content li {
+    font-size: 0.95rem;
+    line-height: 1.7;
+    margin-bottom: 0.5rem;
+}
+
+.theory-content strong {
+    color: #0284c7; /* Sky 600 */
+}
+
+.dark .theory-content strong {
+    color: #38bdf8; /* Sky 400 */
+}
+
+/* Schematic symbol vector styles */
+.schematic-symbol {
+    width: 100%;
+    height: 100%;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.schematic-symbol text {
+    font-weight: 800 !important;
+    font-family: 'JetBrains Mono', 'Segoe UI', monospace, sans-serif;
+}
+
+/* Tăng độ rõ của các chữ số và nhãn trên Sơ đồ mạch SVG */
+svg text {
+    font-weight: 700 !important;
+    font-family: 'JetBrains Mono', 'Segoe UI', monospace, sans-serif;
+    letter-spacing: 0.02em;
+}
+
+/* Wire Glowing Animations for Circuit Simulator */
+.active-wire-glow {
+    filter: drop-shadow(0 0 5px #2563eb) drop-shadow(0 0 10px rgba(37, 99, 235, 0.7));
+    animation: wirePulse 1.8s infinite ease-in-out;
+}
+
+@keyframes wirePulse {
+    0%, 100% {
+        stroke: #2563eb;
+        stroke-width: 3.5;
+    }
+    50% {
+        stroke: #60a5fa;
+        stroke-width: 4;
+    }
+}
+
+/* Rotating motor animation */
+.motor-spinning {
+    transform-origin: 70px 335px;
+    animation: motorRotate 1.2s linear infinite;
+    stroke: #059669 !important;
+    filter: drop-shadow(0 0 8px rgba(16, 185, 129, 0.8));
+}
+
+@keyframes motorRotate {
+    from {
+        stroke-dasharray: 6 3;
+        transform: rotate(0deg);
+    }
+    to {
+        stroke-dasharray: 6 3;
+        transform: rotate(360deg);
+    }
+}
+
+/* Indicator Lamps Glow */
+.lamp-glow-red {
+    filter: drop-shadow(0 0 10px rgba(239, 68, 68, 1));
+}
+
+.lamp-glow-green {
+    filter: drop-shadow(0 0 10px rgba(16, 185, 129, 1));
+}
+
+.lamp-glow-amber {
+    filter: drop-shadow(0 0 12px rgba(245, 158, 11, 1));
+}
+
+/* Electric Arc Discharge Animation for Safety Simulator */
+.arc-flash-anim {
+    filter: drop-shadow(0 0 6px #facc15) drop-shadow(0 0 14px rgba(239, 68, 68, 0.9));
+    animation: arcFlicker 0.16s infinite alternate;
+}
+
+@keyframes arcFlicker {
+    0% {
+        opacity: 1;
+        transform: translate(0px, 0px);
+    }
+    50% {
+        opacity: 0.72;
+        transform: translate(1px, -1px);
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-1px, 1px);
+    }
+}
+
+/* True Vertical Math Fractions */
+.math-frac {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    vertical-align: middle;
+    margin: 0 0.25rem;
+    line-height: 1.25;
+}
+
+.math-frac .num {
+    border-bottom: 1.5px solid currentColor;
+    padding: 0 0.35rem 0.15rem 0.35rem;
+    text-align: center;
+}
+
+.math-frac .den {
+    padding: 0.15rem 0.35rem 0 0.35rem;
+    text-align: center;
+}
+
+/* Terminal Log View */
+#sim-log-terminal {
+    font-size: 0.875rem !important;
+    line-height: 1.6;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #94a3b8;
+    border-radius: 9999px;
+}
+
+.dark ::-webkit-scrollbar-thumb {
+    background: #64748b;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #64748b;
+}
+
+/* Print Stylesheet for Engineering Handouts */
+@media print {
+    body {
+        background: white !important;
+        color: black !important;
+        font-size: 12pt !important;
+    }
+    
+    header, footer, #theme-toggle-btn, .no-print, button {
+        display: none !important;
+    }
+
+    #panel-schematics, #panel-catalog, #panel-cheatsheet {
+        display: block !important;
+    }
+
+    .schematic-symbol svg {
+        stroke: black !important;
+    }
+}
