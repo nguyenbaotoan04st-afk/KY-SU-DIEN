@@ -1,0 +1,587 @@
+<!DOCTYPE html>
+<html lang="vi" class="scroll-smooth font-size-large">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kỹ Sư Điện — Cẩm Nang Thiết Kế Điện, Khí Cụ & Mạch Công Nghiệp | IEC - TCVN</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            900: '#1e3a8a'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-slate-50 dark:bg-slate-900 text-slate-900 dark:text-slate-100 min-h-screen flex flex-col transition-colors duration-300">
+
+    <!-- TOP HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <!-- Brand Logo & Name -->
+                <div class="flex items-center gap-3">
+                    <div class="w-11 h-11 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/25 p-1" title="Logo Kỹ Sư Điện">
+                        <!-- Custom SVG Monkey Engineer Logo -->
+                        <svg viewBox="0 0 64 64" class="w-full h-full" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <!-- Monkey Ears -->
+                            <circle cx="13" cy="34" r="7" fill="#92400E" stroke="#FDE68A" stroke-width="2"/>
+                            <circle cx="13" cy="34" r="3.5" fill="#FCD34D"/>
+                            <circle cx="51" cy="34" r="7" fill="#92400E" stroke="#FDE68A" stroke-width="2"/>
+                            <circle cx="51" cy="34" r="3.5" fill="#FCD34D"/>
+                            <!-- Monkey Head -->
+                            <ellipse cx="32" cy="36" rx="18" ry="16" fill="#B45309"/>
+                            <!-- Face Mask -->
+                            <ellipse cx="32" cy="40" rx="13" ry="10.5" fill="#FDE68A"/>
+                            <circle cx="26" cy="33" r="4.5" fill="#FDE68A"/>
+                            <circle cx="38" cy="33" r="4.5" fill="#FDE68A"/>
+                            <!-- Eyes -->
+                            <circle cx="26" cy="33" r="2.2" fill="#0F172A"/>
+                            <circle cx="38" cy="33" r="2.2" fill="#0F172A"/>
+                            <circle cx="26.7" cy="32.3" r="0.7" fill="#FFFFFF"/>
+                            <circle cx="38.7" cy="32.3" r="0.7" fill="#FFFFFF"/>
+                            <!-- Nose & Smile -->
+                            <circle cx="30" cy="39" r="1.1" fill="#78350F"/>
+                            <circle cx="34" cy="39" r="1.1" fill="#78350F"/>
+                            <path d="M26.5 43.5C28.5 46 35.5 46 37.5 43.5" stroke="#78350F" stroke-width="2" stroke-linecap="round"/>
+                            <!-- Safety Hard Hat -->
+                            <path d="M14 25C14 14 22 8 32 8C42 8 50 14 50 25H14Z" fill="#FACC15" stroke="#CA8A04" stroke-width="2"/>
+                            <rect x="11" y="23.5" width="42" height="4" rx="2" fill="#EAB308"/>
+                            <!-- Lightning Bolt on Helmet -->
+                            <path d="M33.5 11.5L28.5 18H32L30.5 22.5L35.5 16H32L33.5 11.5Z" fill="#1D4ED8"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white flex items-center gap-2">
+                            <span>KỸ SƯ ĐIỆN</span>
+                            <span class="text-xs px-2 py-0.5 rounded-full bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300 font-bold uppercase tracking-wider">IEC • TCVN</span>
+                        </h1>
+                        <p class="text-xs text-slate-600 dark:text-slate-300 font-medium hidden sm:block">
+                            Cẩm nang Thiết kế Điện, Khí cụ điện & Sơ đồ mạch công nghiệp
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Navigation Tabs -->
+                <nav class="hidden md:flex items-center gap-1.5">
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all active-nav-tab text-blue-600 dark:text-blue-400 border-blue-600" data-tab="catalog">
+                        📚 Khí cụ điện
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="schematics">
+                        ⚡ Mạch điện & Mô phỏng
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="cheatsheet">
+                        📑 Ký hiệu IEC
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="comparison">
+                        🔄 Bảng so sánh
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="design-guide">
+                        📐 Thiết kế Điện
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="safety">
+                        🦺 An toàn điện
+                    </button>
+                    <button class="nav-tab-btn px-3.5 py-2 rounded-lg text-sm font-bold border-b-2 transition-all text-slate-700 dark:text-slate-300 border-transparent hover:text-blue-600 dark:hover:text-blue-400" data-tab="quiz">
+                        📝 Trắc nghiệm
+                    </button>
+                </nav>
+
+                <!-- Action Controls: Font size, Dark mode & Print -->
+                <div class="flex items-center gap-2">
+                    <!-- Điều chỉnh cỡ chữ A- / Chuẩn / A+ -->
+                    <div class="flex items-center gap-1 bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700" title="Chỉnh cỡ chữ hiển thị to/nhỏ">
+                        <button id="font-size-dec" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Cỡ chữ Vừa">A-</button>
+                        <button id="font-size-reset" class="px-2 py-1 text-xs font-extrabold rounded-lg bg-blue-600 text-white shadow-sm" title="Cỡ chữ To (Chuẩn)">Chuẩn</button>
+                        <button id="font-size-inc" class="px-2 py-1 text-xs font-extrabold rounded-lg hover:bg-white dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition-colors" title="Cỡ chữ Rất To">A+</button>
+                    </div>
+
+                    <!-- Toggle Sáng / Tối -->
+                    <button id="theme-toggle-btn" class="p-2 rounded-xl text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors border border-transparent hover:border-slate-200 dark:hover:border-slate-700" title="Đổi giao diện Sáng / Tối">
+                        <svg class="w-5 h-5 hidden dark:block" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                        <svg class="w-5 h-5 block dark:hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+                    </button>
+
+                    <!-- In PDF -->
+                    <button onclick="window.print()" class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-bold rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700 transition-colors" title="In tài liệu học tập">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>In PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Subnav -->
+            <div class="flex md:hidden overflow-x-auto py-2.5 gap-2 border-t border-slate-200 dark:border-slate-800 text-sm no-scrollbar">
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-blue-600 bg-blue-50 dark:bg-blue-950/60" data-tab="catalog">📚 Khí cụ điện</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="schematics">⚡ Mạch & Mô phỏng</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="cheatsheet">📑 Ký hiệu</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="comparison">🔄 So sánh</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="design-guide">📐 Thiết kế Điện</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="safety">🦺 An toàn điện</button>
+                <button class="nav-tab-btn px-3 py-1.5 rounded-lg whitespace-nowrap font-bold text-slate-700 dark:text-slate-200" data-tab="quiz">📝 Trắc nghiệm</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- HERO INTRO BANNER -->
+    <section class="bg-gradient-to-b from-blue-50/70 via-white to-slate-50 dark:from-slate-800/60 dark:via-slate-900 dark:to-slate-900 border-b border-slate-200 dark:border-slate-800 py-8 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto text-center sm:text-left sm:flex sm:items-center sm:justify-between gap-6">
+            <div>
+                <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-xs sm:text-sm font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-800 dark:text-blue-300 mb-2.5">
+                    <span class="w-2.5 h-2.5 rounded-full bg-blue-600 dark:bg-blue-400 animate-pulse"></span>
+                    Tiêu chuẩn Kỹ thuật Điện Quốc Tế IEC 60617 / IEC 60947 / TCVN
+                </span>
+                <h2 class="text-2xl sm:text-3xl lg:text-4xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    Kỹ Sư Điện — Khí Cụ, Mạch Điều Khiển & Thiết Kế Hệ Thống
+                </h2>
+                <p class="mt-2.5 text-sm sm:text-base text-slate-700 dark:text-slate-300 max-w-2xl leading-relaxed font-normal">
+                    Hệ thống hóa toàn bộ kiến thức thiết kế điện (TCVN/IEC), tính toán chọn cáp – CB – MBA – tụ bù, cấu tạo khí cụ điện và thực hành mô phỏng mạch điều khiển tự động.
+                </p>
+            </div>
+            <!-- Quick Feature Stats Badges -->
+            <div class="mt-4 sm:mt-0 flex flex-wrap justify-center sm:justify-end gap-2.5">
+                <div class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+                    <span class="block text-lg font-black text-blue-600 dark:text-blue-400">10+</span>
+                    <span class="text-xs text-slate-700 dark:text-slate-300 font-bold">Khí cụ chủ lực</span>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+                    <span class="block text-lg font-black text-emerald-600 dark:text-emerald-400">4+</span>
+                    <span class="text-xs text-slate-700 dark:text-slate-300 font-bold">Mạch mô phỏng</span>
+                </div>
+                <div class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-center shadow-sm">
+                    <span class="block text-lg font-black text-indigo-600 dark:text-indigo-400">8+</span>
+                    <span class="text-xs text-slate-700 dark:text-slate-300 font-bold">Chuyên đề Thiết kế</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MAIN BODY CONTENT AREA -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
+
+        <!-- =================================================================== -->
+        <!-- TAB 1: THƯ VIỆN KHÍ CỤ ĐIỆN (CATALOG)                               -->
+        <!-- =================================================================== -->
+        <section id="panel-catalog" class="tab-panel-section">
+            <!-- Search & Filters Bar -->
+            <div class="mb-6 flex flex-col md:flex-row gap-4 items-stretch md:items-center justify-between">
+                <!-- Search Box -->
+                <div class="relative flex-1 max-w-md">
+                    <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                    </div>
+                    <input type="text" id="search-input" placeholder="Tìm theo tên, ký hiệu (KM, QF, FR, CT...), viết tắt..." class="w-full pl-10 pr-4 py-3 rounded-xl text-sm sm:text-base bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500 transition-all shadow-sm">
+                </div>
+
+                <!-- Category Pills -->
+                <div class="flex flex-wrap items-center gap-2" id="category-filter-list">
+                    <!-- Javascript will render categories here -->
+                </div>
+
+                <!-- Count Badge -->
+                <div class="hidden lg:block text-sm font-bold text-slate-700 dark:text-slate-300 bg-white dark:bg-slate-800 px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm" id="components-count-badge">
+                    Đang tải...
+                </div>
+            </div>
+
+            <!-- Components Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5" id="components-grid">
+                <!-- Javascript will render cards here -->
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 2: CÁC MẠCH ĐIỆN THÔNG DỤNG & MÔ PHỎNG TƯƠNG TÁC (SCHEMATICS)   -->
+        <!-- =================================================================== -->
+        <section id="panel-schematics" class="tab-panel-section hidden">
+            <!-- Selector Tabs for Circuits -->
+            <div class="mb-6 flex flex-wrap gap-2" id="circuit-select-tabs">
+                <!-- Javascript will render circuit tabs -->
+            </div>
+
+            <!-- Circuit Detail Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                <!-- Left Column: Sơ đồ mạch điện (Power & Control) -->
+                <div class="lg:col-span-7 space-y-6">
+                    <!-- Circuit Header Info -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <div class="flex flex-wrap items-center gap-2 mb-2">
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300" id="circuit-category-badge">Động lực</span>
+                            <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/60 text-emerald-700 dark:text-emerald-300" id="circuit-level-badge">Cơ bản</span>
+                        </div>
+                        <h3 class="text-xl font-extrabold text-slate-900 dark:text-white" id="circuit-title">
+                            Mạch khởi động trực tiếp động cơ 3 pha (DOL)
+                        </h3>
+                        <p class="text-xs text-slate-400 dark:text-slate-500 italic mt-0.5" id="circuit-english">
+                            Direct-On-Line 3-Phase Starter
+                        </p>
+                        <div class="mt-3 text-xs text-slate-600 dark:text-slate-300 bg-slate-50 dark:bg-slate-900/50 p-2.5 rounded-xl border border-slate-100 dark:border-slate-800">
+                            <strong>Phạm vi ứng dụng:</strong> <span id="circuit-app-range">Động cơ công suất dưới 5.5kW</span>
+                        </div>
+                    </div>
+
+                    <!-- Schematics Side-by-Side Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <!-- Power Circuit -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-blue-600"></span>
+                                    Mạch Động Lực (Power)
+                                </h4>
+                                <span class="text-[10px] text-slate-400">380VAC 3 Pha</span>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex items-center justify-center min-h-[360px]" id="schematic-power-container">
+                                <!-- SVG Power Diagram -->
+                            </div>
+                        </div>
+
+                        <!-- Control Circuit -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                            <div class="flex items-center justify-between mb-2">
+                                <h4 class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-600"></span>
+                                    Mạch Điều Khiển (Control)
+                                </h4>
+                                <span class="text-[10px] text-slate-400">220VAC / 24V</span>
+                            </div>
+                            <div class="bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-100 dark:border-slate-800 flex items-center justify-center min-h-[360px]" id="schematic-control-container">
+                                <!-- SVG Control Diagram -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Step-by-Step Principle of Operation -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-4 flex items-center gap-2">
+                            <svg class="w-4 h-4 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Thuyết Minh Nguyên Lý Hoạt Động Chi Tiết Từng Bước
+                        </h4>
+                        <div id="circuit-steps-container" class="space-y-3">
+                            <!-- Javascript renders operation steps -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive Simulation Control Desk & BOM -->
+                <div class="lg:col-span-5 space-y-6">
+                    <!-- Simulator Control Desk -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border-2 border-blue-500/30 dark:border-blue-500/30 shadow-lg shadow-blue-500/5">
+                        <div class="flex items-center justify-between mb-4 pb-3 border-b border-slate-100 dark:border-slate-700">
+                            <div>
+                                <h4 class="text-sm font-extrabold text-slate-900 dark:text-white flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-ping"></span>
+                                    Bàn Thao Tác Mô Phỏng Ảo
+                                </h4>
+                                <p class="text-[11px] text-slate-500">Ấn các nút bên dưới để xem mạch phản ứng tức thì</p>
+                            </div>
+                            <div id="sim-status-motor">
+                                <!-- Status badge -->
+                            </div>
+                        </div>
+
+                        <!-- Button Controls Panel (Rendered dynamically based on selected circuit) -->
+                        <div id="dynamic-sim-controls" class="mb-4">
+                            <!-- Populated by CircuitSimulator.renderDynamicControls() -->
+                        </div>
+
+                        <!-- Toggle CB Switch -->
+                        <div class="flex items-center justify-between p-2.5 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-700/80 mb-4">
+                            <span class="text-xs font-semibold text-slate-700 dark:text-slate-300">Nguồn Tổng (Aptomat QF1)</span>
+                            <button id="sim-action-toggle-cb" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-100 text-emerald-700">
+                                Đang Đóng CB
+                            </button>
+                        </div>
+
+                        <!-- Real-time Event Terminal Log -->
+                        <div>
+                            <span class="text-[11px] font-bold text-slate-500 uppercase tracking-wider block mb-1">
+                                Nhật ký sự kiện mạch thời gian thực:
+                            </span>
+                            <div class="h-44 overflow-y-auto p-3 rounded-xl bg-slate-900 text-slate-200 font-mono text-xs border border-slate-800" id="sim-log-terminal">
+                                <!-- Javascript logs events -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Bill of Materials (BOM) Table -->
+                    <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                        <h4 class="text-sm font-bold text-slate-900 dark:text-white mb-3 flex items-center justify-between">
+                            <span>Danh Mục Vật Tư Khí Cụ Cần Dùng (BOM)</span>
+                            <span class="text-[10px] font-normal text-slate-400">Tiêu chuẩn IEC</span>
+                        </h4>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-xs">
+                                <thead>
+                                    <tr class="border-b border-slate-200 dark:border-slate-700 text-slate-400">
+                                        <th class="py-2 px-3">Ký hiệu</th>
+                                        <th class="py-2 px-3">Tên khí cụ</th>
+                                        <th class="py-2 px-3 text-center">SL</th>
+                                        <th class="py-2 px-3">Ghi chú</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="circuit-bom-tbody">
+                                    <!-- Javascript BOM rows -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 3: BẢNG TRA CỨU KÝ HIỆU TIÊU CHUẨN IEC / TCVN (CHEATSHEET)      -->
+        <!-- =================================================================== -->
+        <section id="panel-cheatsheet" class="tab-panel-section hidden">
+            <div class="p-5 rounded-2xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-sm">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100 dark:border-slate-700">
+                    <div>
+                        <h3 class="text-lg font-bold text-slate-900 dark:text-white">
+                            Bảng Tra Cứu Ký Hiệu Khí Cụ Điện Chuẩn IEC 60617 & TCVN
+                        </h3>
+                        <p class="text-xs text-slate-500 mt-0.5">
+                            Ký hiệu chữ quy chuẩn, hình vẽ sơ đồ nguyên lý và ứng dụng thực tiễn trong ngành điện.
+                        </p>
+                    </div>
+                    <button onclick="window.print()" class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-blue-600 text-white hover:bg-blue-700 transition-colors self-start sm:self-auto flex items-center gap-1.5 shadow-sm">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>In Bảng Tra Cứu</span>
+                    </button>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead>
+                            <tr class="border-b border-slate-200 dark:border-slate-700 text-xs text-slate-400">
+                                <th class="py-3 px-4">Mã IEC</th>
+                                <th class="py-3 px-4">Tên Khí Cụ Điện</th>
+                                <th class="py-3 px-4">Ký Hiệu Bản Vẽ</th>
+                                <th class="py-3 px-4">Từ Viết Tắt Thông Dụng</th>
+                                <th class="py-3 px-4">Ứng Dụng Tiêu Biểu</th>
+                            </tr>
+                        </thead>
+                        <tbody id="cheatsheet-tbody">
+                            <!-- Javascript fills rows -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 4: BẢNG SO SÁNH CÁC KHÍ CỤ DỄ NHẦM LẪN (COMPARISON)             -->
+        <!-- =================================================================== -->
+        <section id="panel-comparison" class="tab-panel-section hidden">
+            <div class="mb-6">
+                <h3 class="text-xl font-bold text-slate-900 dark:text-white">
+                    So Sánh & Phân Biệt Các Khí Cụ Điện Dễ Gây Nhầm Lẫn
+                </h3>
+                <p class="text-xs text-slate-500 mt-1">
+                    Hiểu sâu bản chất kỹ thuật để lựa chọn đúng thiết bị cho từng vị trí trong tủ điện.
+                </p>
+            </div>
+
+            <div class="space-y-6" id="comparison-cards-container">
+                <!-- Javascript fills comparison cards -->
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 5: CẨM NANG KỸ SƯ THIẾT KẾ ĐIỆN (DESIGN ENGINEER GUIDE)         -->
+        <!-- =================================================================== -->
+        <section id="panel-design-guide" class="tab-panel-section hidden">
+            <!-- Sub-navigation pills for 8 Engineering Modules -->
+            <div class="mb-6 flex flex-wrap gap-2" id="design-guide-subnav">
+                <!-- Javascript renders module buttons -->
+            </div>
+
+            <!-- Dynamic Content Area -->
+            <div id="design-guide-content">
+                <!-- Javascript renders selected module or interactive calculators -->
+            </div>
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 6: AN TOÀN ĐIỆN & MÔ PHỎNG KHOẢNG CÁCH PHÓNG ĐIỆN (SAFETY)       -->
+        <!-- =================================================================== -->
+        <section id="panel-safety" class="tab-panel-section hidden">
+            <!-- Javascript renders Safety Module & Arc Simulator -->
+        </section>
+
+
+        <!-- =================================================================== -->
+        <!-- TAB 7: TRẮC NGHIỆM ÔN TẬP KIẾN THỨC (QUIZ)                          -->
+        <!-- =================================================================== -->
+        <section id="panel-quiz" class="tab-panel-section hidden">
+            <div class="max-w-3xl mx-auto space-y-6">
+                <!-- Quiz Banner -->
+                <div class="p-5 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-lg shadow-blue-500/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                    <div>
+                        <h3 class="text-lg font-extrabold">Kiểm Tra Kiến Thức Khí Cụ & Mạch Điện</h3>
+                        <p class="text-xs text-blue-100 mt-0.5">Trắc nghiệm nhanh chấm điểm tự động kèm lời giải thích kỹ thuật chi tiết.</p>
+                    </div>
+                    <div class="px-3.5 py-1.5 rounded-xl bg-white/20 backdrop-blur-sm text-xs font-bold" id="quiz-answered-count">
+                        0 / 8 câu
+                    </div>
+                </div>
+
+                <!-- Result Modal Banner (Hidden until submit) -->
+                <div id="quiz-result-banner" class="hidden p-6 rounded-2xl bg-white dark:bg-slate-800 border-2 border-blue-500 text-center shadow-lg">
+                    <span class="text-xs font-bold uppercase tracking-wider text-blue-600 dark:text-blue-400 block mb-1">KẾT QUẢ ĐẠT ĐƯỢC</span>
+                    <h4 class="text-3xl font-black text-slate-900 dark:text-white mb-2" id="quiz-final-score">8 / 8 (100%)</h4>
+                    <p class="text-sm text-slate-600 dark:text-slate-300 mb-4" id="quiz-final-msg">Xuất sắc!</p>
+                </div>
+
+                <!-- Question List -->
+                <div class="space-y-4" id="quiz-questions-list">
+                    <!-- Javascript renders quiz questions -->
+                </div>
+
+                <!-- Action Submit -->
+                <div class="flex items-center justify-end gap-3 pt-4">
+                    <button id="quiz-reset-btn" class="px-4 py-2.5 rounded-xl text-xs font-semibold bg-slate-200 dark:bg-slate-700 text-slate-700 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-600 transition-colors">
+                        Làm Lại Từ Đầu
+                    </button>
+                    <button id="quiz-submit-btn" class="px-6 py-2.5 rounded-xl text-xs font-bold bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-600/20 transition-all">
+                        Nộp Bài & Xem Điểm
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="mt-auto border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900/60 py-6 text-xs text-slate-500 dark:text-slate-400">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-medium text-slate-700 dark:text-slate-300">
+                    Kỹ Sư Điện — Cẩm Nang Thiết Kế Hệ Thống Điện & Khí Cụ Công Nghiệp
+                </p>
+                <p class="text-[11px] text-slate-400 mt-0.5">
+                    Tài liệu tham khảo: IEC 60617 (Ký hiệu bản vẽ), IEC 60947 (Khí cụ đóng cắt hạ thế), TCVN 5143.
+                </p>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="text-[11px]">Sản phẩm phục vụ học tập & đào tạo ngành Điện - Tự động hóa</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- DETAIL MODAL FOR COMPONENT -->
+    <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm overflow-y-auto">
+        <div class="relative w-full max-w-3xl my-8 bg-white dark:bg-slate-800 rounded-3xl border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden flex flex-col max-h-[90vh]">
+            <!-- Modal Header -->
+            <div class="p-6 border-b border-slate-100 dark:border-slate-700/80 flex items-start justify-between gap-4 bg-slate-50/50 dark:bg-slate-900/40">
+                <div>
+                    <div class="flex items-center gap-2 mb-1.5">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-blue-100 dark:bg-blue-900/60 text-blue-700 dark:text-blue-300" id="modal-letter-code">
+                            KM
+                        </span>
+                        <span class="text-xs text-slate-400" id="modal-english">Magnetic Contactor</span>
+                    </div>
+                    <h3 class="text-xl font-extrabold text-slate-900 dark:text-white" id="modal-title">
+                        Contactor (Khởi động từ)
+                    </h3>
+                </div>
+                <button onclick="closeDetailModal()" class="p-2 rounded-xl text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-700/50 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                </button>
+            </div>
+
+            <!-- Modal Scrollable Body -->
+            <div class="p-6 overflow-y-auto space-y-6 text-xs sm:text-sm">
+                <!-- Symbol & Overview -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-100 dark:border-slate-800 items-center">
+                    <div class="sm:col-span-1 flex items-center justify-center p-3 bg-white dark:bg-slate-800 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 h-32" id="modal-symbol-container">
+                        <!-- SVG Symbol -->
+                    </div>
+                    <div class="sm:col-span-2 space-y-2">
+                        <span class="text-xs font-black uppercase tracking-wider text-blue-600 dark:text-blue-400">Tổng quan chức năng</span>
+                        <p class="text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-medium" id="modal-summary">
+                            Khí cụ đóng cắt điều khiển từ xa...
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Abbreviations -->
+                <div>
+                    <h4 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-2.5">Chữ viết tắt & Ký hiệu chân cực</h4>
+                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2.5" id="modal-abbr-list">
+                        <!-- Abbreviations -->
+                    </ul>
+                </div>
+
+                <!-- Theory Content -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">Lý thuyết cấu tạo & Nguyên lý hoạt động</h4>
+                    <div id="modal-theory-content" class="theory-content text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed space-y-3 font-normal">
+                        <!-- Theory -->
+                    </div>
+                </div>
+
+                <!-- Parameters Specs Table -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">Thông số kỹ thuật then chốt</h4>
+                    <table class="w-full text-left">
+                        <tbody id="modal-specs-list" class="divide-y divide-slate-200 dark:border-slate-700">
+                            <!-- Specs -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Practical Applications -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <h4 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white mb-3">Ứng dụng thực tế</h4>
+                    <ul class="space-y-2.5" id="modal-apps-list">
+                        <!-- Applications -->
+                    </ul>
+                </div>
+
+                <!-- Maintenance Tips -->
+                <div class="pt-4 border-t border-slate-200 dark:border-slate-700">
+                    <h4 class="text-base sm:text-lg font-extrabold text-amber-600 dark:text-amber-400 mb-3">Kinh nghiệm đo kiểm & Xử lý sự cố</h4>
+                    <ul class="space-y-2.5" id="modal-maint-list">
+                        <!-- Maintenance -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="p-4 border-t border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 flex justify-end">
+                <button onclick="closeDetailModal()" class="px-6 py-2.5 rounded-xl text-sm font-bold bg-slate-200 dark:bg-slate-700 hover:bg-slate-300 dark:hover:bg-slate-600 text-slate-900 dark:text-white transition-colors shadow-sm">
+                    Đóng cửa sổ
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/data.js"></script>
+    <script src="js/circuits.js"></script>
+    <script src="js/quiz.js"></script>
+    <script src="js/design-guide.js"></script>
+    <script src="js/safety.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
